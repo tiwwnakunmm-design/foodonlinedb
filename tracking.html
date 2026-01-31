@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดตามสถานะ - FoodDelivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <div class="container">
+    <div style="text-align:center;margin:3rem 0;"><h1>ติดตามสถานะออเดอร์</h1></div>
+    <div id="tracking-container"></div>
+  </div>
+  <footer id="main-footer"></footer>
+  <script src="main.js"></script>
+  <script>
+    const timelineSteps=[{status:'pending',icon:'📝',title:'รอยืนยันออเดอร์'},{status:'confirmed',icon:'✅',title:'ยืนยันออเดอร์แล้ว'},{status:'preparing',icon:'👨‍🍳',title:'กำลังเตรียมอาหาร'},{status:'delivering',icon:'🛵',title:'กำลังจัดส่ง'},{status:'completed',icon:'🎉',title:'ส่งถึงแล้ว'}];
+    const statusMessages={pending:{icon:'⏳',text:'กำลังรอยืนยันออเดอร์...'},confirmed:{icon:'✓',text:'ยืนยันออเดอร์แล้ว'},preparing:{icon:'👨‍🍳',text:'กำลังเตรียมอาหาร'},delivering:{icon:'🛵',text:'ไรเดอร์กำลังจัดส่ง'},completed:{icon:'✅',text:'ส่งถึงเรียบร้อย'},cancelled:{icon:'❌',text:'ยกเลิกออเดอร์'}};
+    function getOrderFromUrl(){const params=new URLSearchParams(window.location.search),orderId=params.get('order');if(!orderId){window.location.href='orders.html';return null}const order=getOrders().find(o=>o.id===orderId);if(!order){window.location.href='orders.html';return null}return order}
+    function renderTracking(){const order=getOrderFromUrl();if(!order)return;const container=document.getElementById('tracking-container'),statusMessage=statusMessages[order.status],currentStepIndex=timelineSteps.findIndex(s=>s.status===order.status);container.innerHTML=`<div style="background:#fff;border-radius:16px;padding:3rem;box-shadow:0 2px 8px rgba(0,0,0,0.08);max-width:800px;margin:0 auto;"><div style="text-align:center;margin-bottom:3rem;padding-bottom:2rem;border-bottom:2px solid #F5F5F5;"><div style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;">คำสั่งซื้อ #${order.id}</div><div style="color:#666;">${formatDate(order.date)}</div></div><div style="background:linear-gradient(135deg,#E63946,#FF6B35);color:#fff;padding:2rem;border-radius:12px;text-align:center;margin-bottom:3rem;"><div style="font-size:4rem;margin-bottom:1rem;">${statusMessage.icon}</div><div style="font-size:1.5rem;font-weight:600;">${statusMessage.text}</div></div><div style="position:relative;padding:1.5rem 0;">${timelineSteps.map((step,index)=>{const isCompleted=index<currentStepIndex,isActive=index===currentStepIndex;return`<div style="display:flex;gap:1.5rem;margin-bottom:2rem;position:relative;"><div style="width:40px;height:40px;border-radius:50%;background:${isCompleted?'#10B981':isActive?'linear-gradient(135deg,#FFD93D,#FFC857)':'#E5E5E5'};display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;z-index:1;${isActive?'box-shadow:0 0 0 4px rgba(255,217,61,0.2);':''}color:${isCompleted?'#fff':'#1A1A1A'};">${isCompleted?'✓':step.icon}</div><div style="position:absolute;left:19px;top:40px;bottom:-16px;width:2px;background:${isCompleted?'#10B981':'#E5E5E5'};${index===timelineSteps.length-1?'display:none;':''}"></div><div style="flex:1;padding-top:4px;"><div style="font-weight:600;margin-bottom:4px;">${step.title}</div>${isCompleted||isActive?`<div style="font-size:0.9rem;color:#666;">${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</div>`:''}</div></div>`}).join('')}</div>${order.status==='delivering'?'<div style="background:linear-gradient(135deg,#FFF9E6,#FFE6CC);padding:1.5rem;border-radius:12px;margin-top:2rem;display:flex;align-items:center;gap:1.5rem;"><div style="width:60px;height:60px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🏍️</div><div style="flex:1;"><div style="font-weight:600;margin-bottom:4px;">คุณสมชาย ใจดี</div><div style="font-size:0.9rem;color:#666;">มอเตอร์ไซค์ - กข 1234</div></div><button style="background:#E63946;color:#fff;padding:10px 20px;border-radius:12px;font-weight:600;border:none;cursor:pointer;">📞 โทร</button></div>':''}< div style="background:#F9F9F9;padding:2rem;border-radius:12px;margin-top:3rem;"><h3 style="margin-bottom:1.5rem;">รายละเอียดออเดอร์</h3><div style="display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #E5E5E5;"><span style="color:#666;">ผู้รับ:</span><span style="font-weight:600;">${order.receiverName}</span></div><div style="display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #E5E5E5;"><span style="color:#666;">เบอร์โทร:</span><span style="font-weight:600;">${order.phone}</span></div><div style="display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #E5E5E5;"><span style="color:#666;">ที่อยู่:</span><span style="font-weight:600;">${order.address}</span></div><div style="display:flex;justify-content:space-between;padding:1rem 0;"><span style="color:#666;">ยอดรวม:</span><span style="font-weight:600;color:#E63946;">${formatPrice(order.total)}</span></div></div></div>`}
+    renderTracking();
+  </script>
+</body>
+</html>

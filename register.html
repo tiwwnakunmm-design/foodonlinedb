@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครสมาชิก - FoodDelivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body style="padding:0; display:flex; align-items:center; justify-content:center; min-height:100vh; background: linear-gradient(135deg, #FFD93D 0%, #FFC857 100%);">
+  <div class="auth-container" style="width:100%; max-width:450px; padding:1.5rem;">
+    <div class="auth-card" style="background:#fff; border-radius:16px; padding:3rem; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:1rem; margin-bottom:2rem;">
+        <div style="font-size:3rem; background:linear-gradient(135deg,#FFD93D,#FFC857); width:80px; height:80px; display:flex; align-items:center; justify-content:center; border-radius:16px;">🍜</div>
+        <h1 style="font-size:1.8rem;">FoodExpress</h1>
+      </div>
+      
+      <h2 style="text-align:center; margin-bottom:0.5rem;">สมัครสมาชิก</h2>
+      <p style="text-align:center; color:#666; margin-bottom:2rem;">สร้างบัญชีใหม่เพื่อเริ่มสั่งอาหาร</p>
+      
+      <form id="register-form" style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div>
+          <label style="display:block; margin-bottom:0.5rem; font-weight:500;">ชื่อ-นามสกุล</label>
+          <input type="text" id="name" required placeholder="ชื่อของคุณ" style="width:100%; padding:12px 16px; border:2px solid #E5E5E5; border-radius:12px; font-family:inherit;">
+        </div>
+        
+        <div>
+          <label style="display:block; margin-bottom:0.5rem; font-weight:500;">อีเมล</label>
+          <input type="email" id="email" required placeholder="your@email.com" style="width:100%; padding:12px 16px; border:2px solid #E5E5E5; border-radius:12px; font-family:inherit;">
+        </div>
+        
+        <div>
+          <label style="display:block; margin-bottom:0.5rem; font-weight:500;">เบอร์โทรศัพท์</label>
+          <input type="tel" id="phone" required placeholder="0XX-XXX-XXXX" style="width:100%; padding:12px 16px; border:2px solid #E5E5E5; border-radius:12px; font-family:inherit;">
+        </div>
+        
+        <div>
+          <label style="display:block; margin-bottom:0.5rem; font-weight:500;">รหัสผ่าน</label>
+          <input type="password" id="password" required placeholder="••••••••" style="width:100%; padding:12px 16px; border:2px solid #E5E5E5; border-radius:12px; font-family:inherit;">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width:100%;">สมัครสมาชิก</button>
+      </form>
+      
+      <p style="text-align:center; margin-top:2rem; color:#666;">
+        มีบัญชีอยู่แล้ว? <a href="login.html" style="color:#E63946; font-weight:600;">เข้าสู่ระบบ</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const userData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: 'Bangkok, Thailand'
+      };
+      
+      loginUser(userData);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
